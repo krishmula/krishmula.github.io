@@ -1,14 +1,19 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
-  SiReact,
-  SiTypescript,
   SiPython,
+  SiGo,
+  SiCplusplus,
+  SiNvidia,
+  SiRust,
+  SiTypescript,
+  SiPytorch,
   SiFastapi,
   SiPostgresql,
-  SiPytorch,
+  SiClickhouse,
   SiDocker,
   SiTerraform,
+  SiOpentelemetry,
 } from "react-icons/si";
 import { FaAws } from "react-icons/fa6";
 
@@ -26,7 +31,7 @@ export default function Home() {
             TypeScript.
           </p>
           <p>
-            Right now I&apos;m a software engineering intern at{" "}
+            Most recently I interned at{" "}
             <a
               href="https://useintake.ai"
               target="_blank"
@@ -35,10 +40,10 @@ export default function Home() {
             >
               Intake AI
             </a>{" "}
-            in San Francisco, working on retrieval and reranking for the chat
-            assistant clinical trial sites use to query their documents. Before grad
-            school I spent three years at PwC building compliance automation and
-            RAG pipelines.
+            in San Francisco, building GPU embedding and reranking services,
+            platform observability, and AWS infrastructure for a clinical trial
+            assistant. Before grad school I spent three years at PwC building
+            compliance automation and RAG pipelines.
           </p>
           <p>
             I&apos;m working toward inference engineering: what it costs to
@@ -64,19 +69,19 @@ export default function Home() {
         <h2 className="font-serif font-bold text-lg">Projects</h2>
         <div className="flex flex-col gap-4">
           <ProjectItem
+            slug="hibernus"
+            title="Hibernus"
+            description="GPU checkpoint-restore for unmodified PyTorch training. CRIU, cuda-checkpoint, S3 verification."
+          />
+          <ProjectItem
+            slug="warpcache"
+            title="WarpCache"
+            description="CUDA decode-attention kernel over a paged INT8/FP16 KV cache. Split-KV cut 16K decode 50x."
+          />
+          <ProjectItem
             slug="aether"
             title="Aether"
             description="Distributed pub-sub over raw TCP. Gossip mesh, Chandy-Lamport snapshots, hybrid failover."
-          />
-          <ProjectItem
-            slug="fightflow"
-            title="FightFlow"
-            description="Boxing punch classification from video. Pose features beat pixels on a small dataset."
-          />
-          <ProjectItem
-            slug="phantom"
-            title="Phantom"
-            description="CloudFormation drift analysis that decides whether to legitimize, revert, or refactor."
           />
           <Link
             href="/projects"
@@ -95,7 +100,22 @@ export default function Home() {
             <SiPython className="w-3.5 h-3.5" /> Python
           </span>
           <span className="flex items-center gap-1.5">
+            <SiGo className="w-3.5 h-3.5" /> Go
+          </span>
+          <span className="flex items-center gap-1.5">
+            <SiCplusplus className="w-3.5 h-3.5" /> C++
+          </span>
+          <span className="flex items-center gap-1.5">
+            <SiNvidia className="w-3.5 h-3.5" /> CUDA
+          </span>
+          <span className="flex items-center gap-1.5">
+            <SiRust className="w-3.5 h-3.5" /> Rust
+          </span>
+          <span className="flex items-center gap-1.5">
             <SiTypescript className="w-3.5 h-3.5" /> TypeScript
+          </span>
+          <span className="flex items-center gap-1.5">
+            <SiPytorch className="w-3.5 h-3.5" /> PyTorch
           </span>
           <span className="flex items-center gap-1.5">
             <SiFastapi className="w-3.5 h-3.5" /> FastAPI
@@ -104,7 +124,7 @@ export default function Home() {
             <SiPostgresql className="w-3.5 h-3.5" /> PostgreSQL
           </span>
           <span className="flex items-center gap-1.5">
-            <SiPytorch className="w-3.5 h-3.5" /> PyTorch
+            <SiClickhouse className="w-3.5 h-3.5" /> ClickHouse
           </span>
           <span className="flex items-center gap-1.5">
             <FaAws className="w-3.5 h-3.5" /> AWS
@@ -116,7 +136,7 @@ export default function Home() {
             <SiTerraform className="w-3.5 h-3.5" /> Terraform
           </span>
           <span className="flex items-center gap-1.5">
-            <SiReact className="w-3.5 h-3.5" /> React
+            <SiOpentelemetry className="w-3.5 h-3.5" /> OpenTelemetry
           </span>
         </div>
       </section>
@@ -172,12 +192,14 @@ function ProjectItem({
   return (
     <Link
       href={`/projects/${slug}`}
-      className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 group"
+      className="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] items-baseline gap-y-1 sm:gap-x-4 group"
     >
-      <span className="font-medium text-foreground underline decoration-muted/50 underline-offset-4 group-hover:decoration-tertiary transition-all whitespace-nowrap">
+      <span className="w-fit font-medium text-foreground underline decoration-muted/50 underline-offset-4 group-hover:decoration-tertiary transition-all whitespace-nowrap">
         {title}
       </span>
-      <span className="text-muted-foreground text-sm">{description}</span>
+      <span className="text-muted-foreground text-sm leading-relaxed">
+        {description}
+      </span>
     </Link>
   );
 }
